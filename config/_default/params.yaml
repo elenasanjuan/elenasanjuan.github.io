@@ -1,39 +1,36 @@
 hugoblox:
   schema: "2.0"
   identity:
-    name: Elena Sanjuan
+    name: ""
     type: person
     tagline: ""
-    description: I am a PhD candidate in Economics at CEMFI. My research focuses on applied microeconomics, with particular interests in household and labor economics.
-
+    description: ""
   theme:
-    mode: light
+    mode: system
     pack: default
     colors:
-      primary: "#7f65a3"
-
+      primary: ""
+      secondary: ""
+      neutral: ""
   typography:
     font: sans
     size: md
-
   layout:
     radius: md
     spacing: comfortable
     avatar_shape: circle
-    width: wide   
-
   header:
     enable: true
     style: navbar
     sticky: true
-    align: right   
+    align: right
     search: false
     theme_toggle: false
-
   footer:
     style: minimal
     language_switcher: false
-
+  copyright:
+    notice: © {year} {name}
   content:
     math:
       enable: false
@@ -41,6 +38,5 @@ hugoblox:
       enable: true
     reading_time:
       enable: true
-
   search:
     enable: false

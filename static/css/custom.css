@@ -1,32 +1,49 @@
-/* ===========================
-   Global site width 
-   =========================== */
+/* ============================================
+   CLEAN, CONSISTENT WIDTH (HugoBlox landing)
+   ============================================ */
 
 :root{
-  --site-max-width: 1120px;
-  --brand: #7f65a3;
+  --content-max: 1600px;   /* try 1200 / 1400 / 1600 */
+  --side-pad: 24px;
+  --brand: #735a96;
 }
 
-/* Global width */
-.container,
-.hb-container,
-.page-container,
-.hb-page-body .container,
-main .container{
-  max-width: var(--site-max-width) !important;
+/* 1) Force landing sections to NOT be constrained by col-lg-8 / col-xl-* */
+.hb-page-body.type-landing .home-section .row > [class^="col"],
+.hb-landing .home-section .row > [class^="col"]{
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+/* 2) One consistent container width everywhere (landing + header) */
+header .container,
+.hb-page-body.type-landing .container,
+.hb-landing .container{
   width: 100% !important;
+  max-width: var(--content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--side-pad) !important;
+  padding-right: var(--side-pad) !important;
 }
 
-.prose, .hb-prose, .content .prose{ max-width: none !important; }
-
-/* Remove horizontal padding added by HugoBlox sections */
-.hb-page-body section {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+/* Remove inner text caps (prose/article) */
+.hb-page-body.type-landing .prose,
+.hb-page-body.type-landing .hb-prose,
+.hb-page-body.type-landing .article-style,
+.hb-page-body.type-landing .content{
+  max-width: none !important;
 }
 
+/* Tailwind max-w-* sometimes sneaks in */
+.hb-page-body.type-landing [class*="max-w-"],
+.hb-landing [class*="max-w-"]{
+  max-width: none !important;
+}
 
-/* Navbar background (force override Tailwind bg classes) */
+/* --------------------------------------------
+   NAVBAR – base
+   -------------------------------------------- */
 header,
 header .hb-navbar,
 header nav,
@@ -35,80 +52,228 @@ header .navbar{
   background-image: none !important;
 }
 
-/* Keep navbar aligned with content width */
-header .container,
-header .hb-navbar .container,
-header nav .container,
-header .navbar .container{
-  max-width: var(--site-max-width) !important;
+/* --------------------------------------------
+   BRAND (name on the left)
+   -------------------------------------------- */
+header .navbar-brand,
+header .hb-navbar-brand{
+  color: #fff !important;
+  font-size: 1.6rem !important;     /* ← brand size */
+  font-weight: 800 !important;
+  letter-spacing: 0.3px;
 }
 
-/* White text + bigger font */
-header a,
-header .navbar-brand,
+/* --------------------------------------------
+   NAVIGATION LINKS (About / Research / etc.)
+   -------------------------------------------- */
 header .nav-link,
-header .navbar a{
+header .navbar a:not(.navbar-brand){
   color: #fff !important;
-  font-size: 1.2rem !important;
+  font-size: 1.2rem !important;     /* ← menu size */
   font-weight: 600 !important;
 }
 
-/* Brand name same size as nav items */
-header .navbar-brand,
-header .hb-navbar-brand,
-header a.navbar-brand {
-  font-size: 1.2rem !important;
-  font-weight: 600 !important;
-  color: #fff !important;
+/* Optional: hover polish */
+header .nav-link:hover{
+  opacity: 0.85;
 }
 
-/* Hamburger icon / toggler */
-header button,
-header .navbar-toggler,
-header svg{
-  color: #fff !important;
-  fill: #fff !important;
+
+/* --------------------------------------------
+   About section (photo left, text right)
+   -------------------------------------------- */
+.about-grid{
+  display: grid;
+  grid-template-columns: 260px 700px;
+  gap: 50px;
+  align-items: center;
 }
 
-/* Hover/active */
-header a:hover{ opacity: 0.85; }
-header .active > a,
-header a[aria-current="page"]{
-  opacity: 1;
+.about-photo img{
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 9999px;
+  margin-left: -100px;
+}
+
+.about-title{
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin: 0 0 12px 0;
+}
+
+.about-text{
+  font-size: 1.2rem;
+  line-height: 1.75;
+}
+
+/* --------------------------------------------
+   Two-column sections (Research/Teaching/Contact)
+   -------------------------------------------- */
+.es-row{
+  display: grid;
+  grid-template-columns: 200px 800px; /* left title col | right content col */
+  gap: 50px;
+  align-items: start;
+}
+
+.es-left{
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #322746;
+  margin-left: -100px;
+}
+
+.es-right{
+  min-width: 0;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.es-sub{
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #5c4a7de0;
+  margin: 0 0 8px 0;
+}
+
+.es-list{
+  margin: 0;
+  padding-left: 22px;
+}
+
+.es-list li{
+  white-space: normal;
+  word-break: normal;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .about-grid{ grid-template-columns: 1fr; }
+  .es-row{ grid-template-columns: 1fr; }
+  .es-left{ font-size: 2rem; }
+}
+
+/* --------------------------------------------
+   Research abstract toggle
+   -------------------------------------------- */
+.abstract-toggle{
+  background: none;
+  border: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 6px;
+}
+
+.abstract-toggle:hover{
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
 }
 
-/* ===========================
-   Landing page: stop centering + make blocks align left
-   =========================== */
-
-/* HugoBlox landing blocks often center content */
-.hb-landing,
-.hb-landing section,
-.hb-landing .section-heading,
-.hb-landing .section-heading h1,
-.hb-landing .section-heading h2,
-.hb-landing .section-heading h3 {
-  text-align: left !important;
+.abstract-text{
+  display: none;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #444;
+  margin-top: 10px;
 }
 
-/* Ensure markdown content isn't forced to center */
-.hb-landing .prose,
-.hb-landing .hb-prose {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+.abstract-container.open .abstract-text{
+  display: block;
 }
 
-/* Give each landing section an inner width wrapper (like Daniela) */
-.hb-landing section > .container,
-.hb-landing section .hb-container,
-.hb-landing section .page-container,
-.hb-landing section .content {
-  max-width: var(--site-max-width) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
+
+/* ============================================
+   FOOTER: remove icons & button, keep text
+   ============================================ */
+
+/* Remove icon rows only */
+.page-footer .network-icon,
+.page-footer .footer-license-icons,
+.page-footer .footer-icons,
+.page-footer .footer-social,
+.page-footer ul.network-icon,
+.page-footer ul li a i,
+.page-footer ul li a svg,
+.page-footer svg[role="img"],
+.page-footer .cc-icons,
+.page-footer .license-icons,
+footer .network-icon,
+footer .footer-license-icons,
+footer .footer-icons,
+footer .footer-social,
+footer ul.network-icon,
+footer ul li a i,
+footer ul li a svg,
+footer svg[role="img"],
+footer .cc-icons,
+footer .license-icons{
+  display: none !important;
+}
+
+/* Remove ONLY the button (not the text link) */
+.page-footer .btn,
+.page-footer a.btn,
+footer .btn,
+footer a.btn{
+  display: none !important;
+}
+
+/* Footer layout */
+.page-footer,
+footer{
+  text-align: center;
+  padding: 1.2rem 0 !important;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* Footer links: text style */
+.page-footer a,
+footer a{
+  color: var(--brand);
+  text-decoration: none !important;
+  font-weight: 600;
+}
+
+.page-footer a:hover,
+footer a:hover{
+  text-decoration: underline !important;
+}
+/* ============================================
+   FOOTER: remove ONLY the "Build your site" button
+   ============================================ */
+
+/* This targets exactly the CTA button */
+.page-footer a[data-hbx="poweredby_cta"],
+footer a[data-hbx="poweredby_cta"]{
+  display: none !important;
+}
+
+/* --------------------------------------------
+   Links: same text style, brand color, no underline
+   -------------------------------------------- */
+
+/* All links in page content */
+.hb-page-body a,
+.about-grid a,
+.es-right a,
+.contact-lines a{
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+/* Optional: subtle hover feedback */
+.hb-page-body a:hover,
+.about-grid a:hover,
+.es-right a:hover,
+.contact-lines a:hover{
+  opacity: 0.8;
 }
