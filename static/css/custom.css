@@ -256,6 +256,56 @@ footer a[data-hbx="poweredby_cta"]{
   display: none !important;
 }
 
+/* ===========================
+   MOBILE FIXES
+   =========================== */
+
+@media (max-width: 900px){
+
+  /* Remove the hacks that break mobile */
+  .about-photo img{ margin-left: 0 !important; }
+  .es-left{ margin-left: 0 !important; }
+
+  /* About: stack photo + text */
+  .about-grid{
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .about-photo img{
+    width: 220px !important;
+    height: 220px !important;
+  }
+
+  /* Keep links aligned nicely */
+  .about-links{
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  /* Sections: stack title above content */
+  .es-row{
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .es-left{
+    font-size: 2rem !important;
+    text-align: left;
+  }
+
+  .es-right{
+    font-size: 1.05rem !important;
+  }
+
+  /* Prevent horizontal scrolling */
+  html, body{ overflow-x: hidden; }
+}
+
 /* --------------------------------------------
    Links: same text style, brand color, no underline
    -------------------------------------------- */
