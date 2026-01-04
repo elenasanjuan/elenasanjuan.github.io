@@ -290,9 +290,6 @@ footer a[data-hbx="poweredby_cta"]{
   display: none !important;
 }
 
-/* ===========================
-   MOBILE FIXES
-   =========================== */
 /* =========================
    Mobile fixes
    ========================= */
@@ -365,6 +362,53 @@ footer a[data-hbx="poweredby_cta"]{
 :root { color-scheme: light; }
 html, body { background: #fff; }
 
+/* ============================================
+   FORCE light look even if system is in dark mode
+   (white bg + normal dark text)
+   ============================================ */
+
+/* Keep page background white */
+html, body{
+  background: #fff !important;
+}
+
+/* Force base text color to day-mode */
+html, body,
+.hb-page-body,
+.hb-page-body *{
+  color: #111827 !important; /* Tailwind gray-900 */
+}
+
+/* But keep navbar text white */
+header, header *{
+  color: #fff !important;
+}
+
+/* Keep your brand links purple */
+.hb-page-body a,
+.about-grid a,
+.es-right a,
+.contact-lines a{
+  color: var(--brand) !important;
+  text-decoration: none !important;
+}
+
+/* Remove prose invert that dark mode applies */
+.prose,
+.dark .prose,
+.prose-invert,
+.dark .prose-invert{
+  color: #111827 !important;
+}
+
+/* Make sure common Tailwind "dark:" utilities don't wash things out */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-white{
+  color: #111827 !important;
+}
 
 /* --------------------------------------------
    Links: same text style, brand color, no underline
