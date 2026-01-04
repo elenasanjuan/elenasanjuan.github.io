@@ -71,9 +71,7 @@ sections:
         <div class="es-row">
         <div class="es-left">Teaching</div>
         <div class="es-right">
-        <div>
-        <strong style="font-size:1.25rem;">Labor Economics</strong>
-        </div>
+        <div><strong style="font-size:1.25rem;">Labor Economics</strong></div>
         <div style="margin-top:4px;">
         Graduate course · 2025 · TA to <a href="https://tomzohar.com/">Tom Zohar</a>
         </div>
@@ -82,6 +80,7 @@ sections:
         </div>
     design:
       columns: '1'
+
 
   - block: markdown
     id: contact
@@ -96,15 +95,15 @@ sections:
         <img src="/uploads/email.svg" alt="Email" style="height:20px;">
         <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
         </div>
+
         <div style="display:flex; align-items:center; gap:10px; margin-top:-50px;">
-        <img src="/uploads/location.svg" alt="Email" style="height:20px;">
+        <img src="/uploads/location.svg" alt="Location" style="height:20px;">
         <span>Calle Casado Alisal, 5, Madrid, 28014</span>
-        </div>
-        </div>
         </div>
         </div>
         </div>
         </div>
     design:
       columns: '1'
+
 ---

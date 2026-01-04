@@ -41,6 +41,40 @@ header .container,
   max-width: none !important;
 }
 
+/* ===========================
+   FIX: stop blox-markdown wrapper from centering/narrowing
+   =========================== */
+
+/* Outer wrapper that is centering everything */
+.hb-page-body.type-landing section.blox-markdown > .flex.flex-col.items-center.max-w-prose.mx-auto{
+  align-items: stretch !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Inner prose wrapper that keeps the narrow column */
+.hb-page-body.type-landing section.blox-markdown > .flex.flex-col.items-center.max-w-prose.mx-auto
+  > .prose.max-w-prose{
+  max-width: none !important;
+  width: 100% !important;
+}
+.hb-page-body.type-landing section.blox-markdown .max-w-prose{
+  max-width: none !important;
+}
+.hb-page-body.type-landing section.blox-markdown .items-center{
+  align-items: stretch !important;
+}
+.sitewrap{
+  width: 100%;
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--side-pad);
+  padding-right: var(--side-pad);
+}
+
 /* --------------------------------------------
    NAVBAR – base
    -------------------------------------------- */
@@ -259,52 +293,78 @@ footer a[data-hbx="poweredby_cta"]{
 /* ===========================
    MOBILE FIXES
    =========================== */
-
+/* =========================
+   Mobile fixes
+   ========================= */
 @media (max-width: 900px){
 
-  /* Remove the hacks that break mobile */
-  .about-photo img{ margin-left: 0 !important; }
-  .es-left{ margin-left: 0 !important; }
+  /* kill the negative offsets on small screens */
+  .about-photo img,
+  .es-left{
+    margin-left: 0 !important;
+  }
 
-  /* About: stack photo + text */
+  /* center the photo and make sure it never gets clipped */
+  .about-photo{
+    display: flex;
+    justify-content: center;
+  }
+  .about-photo img{
+    width: 220px;
+    height: 220px;
+  }
+
+  /* let about text breathe */
   .about-grid{
     grid-template-columns: 1fr !important;
-    gap: 22px !important;
+    gap: 18px !important;
     justify-items: center;
     text-align: center;
   }
-
-  .about-photo img{
-    width: 220px !important;
-    height: 220px !important;
-  }
-
-  /* Keep links aligned nicely */
-  .about-links{
+  .about-grid > div:last-child{
+    text-align: left; /* comment this out if you prefer centered text */
     width: 100%;
     max-width: 520px;
-    margin: 0 auto;
-    text-align: left;
   }
 
-  /* Sections: stack title above content */
+  /* stack your section layout correctly */
   .es-row{
     grid-template-columns: 1fr !important;
-    gap: 16px !important;
+    gap: 14px !important;
   }
 
+  /* make section titles visible and aligned */
   .es-left{
     font-size: 2rem !important;
-    text-align: left;
+    line-height: 1.1;
   }
-
-  .es-right{
-    font-size: 1.05rem !important;
-  }
-
-  /* Prevent horizontal scrolling */
-  html, body{ overflow-x: hidden; }
 }
+
+  @media (max-width: 900px){
+  .sitewrap{ width: 100%; }
+
+  .es-row{
+    justify-items: start !important;
+    text-align: left !important;
+  }
+
+  .es-left, .es-right{
+    justify-self: start !important;
+  }
+}
+
+@media (max-width: 900px){
+  .hb-page-body.type-landing .home-section
+    .flex.flex-col.items-center.max-w-prose.mx-auto.px-6{
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* Force light color scheme */
+:root { color-scheme: light; }
+html, body { background: #fff; }
+
 
 /* --------------------------------------------
    Links: same text style, brand color, no underline
