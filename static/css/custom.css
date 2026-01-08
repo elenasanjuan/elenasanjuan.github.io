@@ -216,6 +216,7 @@ header .nav-link:hover{
   line-height: 1.7;
   color: #444;
   margin-top: 10px;
+  max-width: 660px;
 }
 
 .abstract-container.open .abstract-text{
@@ -288,6 +289,49 @@ footer a:hover{
 .page-footer a[data-hbx="poweredby_cta"],
 footer a[data-hbx="poweredby_cta"]{
   display: none !important;
+}
+/* ============================================
+   MID-SIZE RESPONSIVE FIX (tablet/small desktop)
+   Makes two-column layouts fluid so they shrink nicely
+   ============================================ */
+
+@media (max-width: 1200px){
+
+  /* About: stop using fixed 700px text column */
+  .about-grid{
+    grid-template-columns: 240px minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+
+  /* Prevent the photo/title column from "pulling" content off-screen */
+  .about-photo img{
+    margin-left: 0 !important;
+    width: 240px !important;
+    height: 240px !important;
+  }
+
+  /* Two-column sections: stop using fixed 800px content column */
+  .es-row{
+    grid-template-columns: 180px minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+
+  /* Remove negative offsets that break at intermediate widths */
+  .es-left{
+    margin-left: 0 !important;
+  }
+
+  /* Allow long text/links to wrap inside the flexible column */
+  .es-right{
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* Abstract: don't cap width on mid screens */
+  .abstract-text{
+    max-width: none !important;
+  }
 }
 
 /* =========================
@@ -409,6 +453,7 @@ header, header *{
 .dark .text-white{
   color: #111827 !important;
 }
+
 
 /* --------------------------------------------
    Links: same text style, brand color, no underline
