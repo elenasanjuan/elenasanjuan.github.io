@@ -12,6 +12,8 @@ sections:
     content:
       title: ''
       text: |-
+        <h1 style="display:none;">Elena Sanjuan Estevan – PhD Candidate in Economics at CEMFI</h1>
+        <p style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"> Elena Sanjuan Estevan</p>
         <div class="about-grid">
         <div class="about-photo">
         <img src="/uploads/me.jpeg" alt="Elena Sanjuan">

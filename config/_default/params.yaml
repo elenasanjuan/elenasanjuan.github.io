@@ -41,7 +41,9 @@ hugoblox:
   search:
     enable: false
   appearance:
-  theme_day: minimal
-  theme_night: minimal
-  font: minimal
-  font_size: M
+    theme_day: minimal
+    theme_night: minimal
+    font: minimal
+    font_size: M
+  seo:
+    description: "Elena Sanjuan (Elena Sanjuan Estevan) is a PhD candidate in Economics at CEMFI. Research in applied microeconomics, labor economics, and household economics."
