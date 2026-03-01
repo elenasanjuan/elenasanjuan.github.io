@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elena Sanjuan</title>
+  <meta name="description" content="Elena Sanjuan is a PhD candidate in Economics at CEMFI." />
+
+  <!-- Favicon (your purple E) -->
+  <link rel="icon" href="uploads/icon.png" />
+  <link rel="apple-touch-icon" href="uploads/icon.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#about" aria-label="Home">
+        Elena Sanjuan
+      </a>
+
+      <!-- Desktop menu -->
+      <nav class="menu" aria-label="Primary navigation">
+        <a href="#about">About Me</a>
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Hamburger (mobile) -->
+      <button class="burger" id="burger"
+              aria-label="Open menu"
+              aria-controls="mobileMenu"
+              aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <nav class="menu-mobile" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#about">About Me</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ABOUT -->
+    <section class="panel" id="about">
+        <div class="about-grid">
+            <img class="photo" src="uploads/me.jpeg" alt="Elena Sanjuan" />
+
+            <div>
+            <h1 class="welcome">Welcome!</h1>
+            <p class="p">
+            I am a PhD candidate in Economics at CEMFI. My research focuses on applied
+            microeconomics, with particular interests in household and health economics.
+            </p>
+
+            <div class="rows">
+            <div class="row">
+            <img class="ico" src="uploads/download.svg" alt="" aria-hidden="true" />
+            <span>You can find my CV <a href="uploads/cv.pdf">here</a></span>
+            </div>
+            </div>
+
+            <div class="row">
+            <img class="ico" src="uploads/email.svg" alt="" aria-hidden="true" />
+            <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
+            </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="panel" id="research">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <h2 class="panel-title">Research</h2>
+        </div>
+
+        <div class="panel-right">
+          <div class="subhead">Work in Progress</div>
+
+          <div class="item">
+            <div class="item-title">Shaping Teen Abortion Choices: Access Frictions and Consent Laws</div>
+
+            <button class="toggle" type="button" aria-expanded="false">
+              Abstract [+]
+            </button>
+
+            <div class="abstract" hidden>
+              This paper examines how parental consent requirements and access frictions jointly shape teenage reproductive decisions. Exploiting the Spanish 2015 reform that mandated parental consent for 16–17-year-olds, together with Spanish administrative microdata on all registered abortions and births, I find that the reform led to declines in both abortions and pregnancies among affected teenagers. Consistent with a two-stage decision framework, most of the reduction in abortions operates through a decrease in pregnancies, indicating behavioral responses before pregnancy. A simple model of teenage abortion decisions is used to interpret these findings and to clarify how legal and access barriers interact. Using data on proximity to abortion centers and local religiosity, I show how these access frictions operate in the context of parental consent requirements. Where travel costs are high, parental involvement is effectively required even in the absence of formal consent laws, limiting the impact of the reform. When parental consent does bind, local norms shape the margin of adjustment: in more traditional municipalities, the reform primarily affects abortion decisions conditional on pregnancy.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section class="panel" id="teaching">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <h2 class="panel-title">Teaching</h2>
+        </div>
+
+        <div class="panel-right">
+          <div class="item">
+            <div class="item-title">Labor Economics</div>
+            <div class="muted">
+              Graduate course · 2025 · TA to <a href="https://tomzohar.com/">Tom Zohar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="contact">
+      <div class="panel-grid">
+        <div class="panel-left">
+          <h2 class="panel-title">Contact</h2>
+        </div>
+
+        <div class="panel-right">
+          <div class="rows">
+            <div class="row">
+              <img class="ico" src="uploads/email.svg" alt="" aria-hidden="true" />
+              <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
+            </div>
+
+            <div class="row">
+              <img class="ico" src="uploads/location.svg" alt="" aria-hidden="true" />
+              <span class="muted">Calle Casado del Alisal, 5, Madrid, 28014</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Elena Sanjuan
+    </footer>
+
+  </main>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    burger.addEventListener("click", () => {
+      const isOpen = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-expanded", String(!isOpen));
+      mobileMenu.classList.toggle("open", !isOpen);
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        burger.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.remove("open");
+      });
+    });
+
+    // Abstract toggle
+    document.querySelectorAll(".toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".item");
+        const abs = item.querySelector(".abstract");
+        const open = !abs.hasAttribute("hidden");
+
+        if (open) {
+          abs.setAttribute("hidden", "");
+          btn.textContent = "Abstract [+]";
+          btn.setAttribute("aria-expanded", "false");
+        } else {
+          abs.removeAttribute("hidden");
+          btn.textContent = "Abstract [−]";
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
