@@ -261,6 +261,8 @@ a:hover{ color:var(--brand); text-decoration:underline; }
   text-decoration: none;
 }
 
+.item .abstract { display: none; }
+.item.open .abstract { display: block; }
 
 /* =========================
    RESPONSIVE
