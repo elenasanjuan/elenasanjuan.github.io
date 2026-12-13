@@ -78,6 +78,8 @@ a:hover{ text-decoration:underline; text-underline-offset:3px; }
   color:var(--soft); margin:5px 0 14px;
 }
 
+.subhead-next{ margin-top:40px; }
+
 /* icon rows */
 .rows{ margin-top:14px; }
 .row{ display:flex; align-items:center; gap:10px; margin-top:9px; font-size:.95rem; }
