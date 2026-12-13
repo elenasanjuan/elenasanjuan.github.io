@@ -93,6 +93,7 @@ a:hover{ text-decoration:underline; text-underline-offset:3px; }
 .paper-title{ font-family:var(--serif); font-weight:600; font-size:1.2rem; line-height:1.35; }
 .course{ font-family:var(--serif); font-weight:600; font-size:1.07rem; }
 .meta{ color:var(--muted); font-size:.95rem; margin-top:4px; }
+.presented{ color:#8d858a; font-size:.82rem; line-height:1.55; margin-top:6px; max-width:80ch; }
 
 .actions{ display:flex; align-items:center; gap:18px; margin-top:10px; font-size:.85rem; }
 .btn-draft{
