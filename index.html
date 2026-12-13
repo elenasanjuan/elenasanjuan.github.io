@@ -12,10 +12,22 @@
   <link rel="icon" href="uploads/icon.png" />
   <link rel="apple-touch-icon" href="uploads/icon.png" />
 
+  <!-- Serif font for name and titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <!-- Icons, defined once and reused below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.6-6-11a6 6 0 1112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
   <!-- NAVBAR -->
   <header class="nav">
     <div class="nav-inner">
@@ -23,7 +35,7 @@
 
       <!-- Desktop menu -->
       <nav class="menu" aria-label="Primary navigation">
-        <a href="#about">About Me</a>
+        <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
@@ -40,7 +52,7 @@
 
     <!-- Mobile dropdown menu -->
     <nav class="menu-mobile" id="mobileMenu" aria-label="Mobile navigation">
-      <a href="#about">About Me</a>
+      <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#teaching">Teaching</a>
       <a href="#contact">Contact</a>
@@ -50,110 +62,87 @@
   <main class="wrap">
 
     <!-- ABOUT -->
-    <section class="panel" id="about">
-      <div class="about-grid">
-        <img class="photo" src="uploads/me.jpeg" alt="Elena Sanjuan" />
+    <section class="about" id="about">
+      <img class="photo" src="uploads/me.jpeg" alt="Elena Sanjuan" />
 
-        <div>
-          <h1 class="welcome">Welcome!</h1>
-          <p class="p">
-            I am a PhD candidate in Economics at CEMFI. My research focuses on applied
-            microeconomics, with particular interests in household and health economics.
-          </p>
+      <div>
+        <h1 class="welcome">Welcome!</h1>
+        <p class="lead">
+          I am a PhD candidate in Economics at CEMFI. My research focuses on applied
+          microeconomics, with particular interests in household and health economics.
+        </p>
 
-          <div class="rows">
-            <div class="row">
-              <img class="ico" src="uploads/download.svg" alt="" aria-hidden="true" />
-              <span>You can find my CV <a href="uploads/cv.pdf">here</a></span>
-            </div>
-
-            <div class="row">
-              <img class="ico" src="uploads/email.svg" alt="" aria-hidden="true" />
-              <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
-            </div>
+        <div class="rows">
+          <div class="row">
+            <svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg>
+            <span>Curriculum Vitae — <a href="uploads/cv.pdf">PDF</a></span>
+          </div>
+          <div class="row">
+            <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+            <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- RESEARCH -->
-    <section class="panel" id="research">
-      <div class="panel-grid">
-        <div class="panel-left">
-          <h2 class="panel-title">Research</h2>
-        </div>
+    <section class="section" id="research">
+      <h2 class="section-title">Research</h2>
 
-        <div class="panel-right">
-          <div class="subhead">Working papers</div>
+      <div>
+        <div class="subhead">Working papers</div>
 
-          <!-- IMPORTANT: wrap the whole entry in .item so the JS toggle works -->
-          <div class="item">
-            <div class="item-title">
-              <span class="paper-title">Shaping Teen Abortion Choices: Access Frictions and Consent Laws</span>
-              <a class="btn-draft"
-                href="https://drive.google.com/file/d/16U7jeRbe8awXqVNm2JhZW5iuixU6WX5U/view?usp=sharing"
-                target="_blank" rel="noopener">Draft</a>
-            </div>
+        <!-- One .item per paper: copy this block to add a new one -->
+        <div class="item">
+          <div class="paper-title">Shaping Teen Abortion Choices: Access Frictions and Consent Laws</div>
 
-            <button class="toggle" type="button">
-              Abstract [+]
-            </button>
-
-            <div class="abstract">              
-              This paper examines how parental consent requirements and access frictions jointly shape teenage reproductive decisions.
-              Exploiting the Spanish 2015 reform that mandated parental consent for 16–17-year-olds, together with Spanish administrative
-              microdata on all registered abortions and births, I find that the reform led to declines in both abortions and pregnancies among
-              affected teenagers. Consistent with a two-stage decision framework, most of the reduction in abortions operates through a decrease
-              in pregnancies, indicating behavioral responses before pregnancy. A simple model of teenage abortion decisions is used to interpret
-              these findings and to clarify how legal and access barriers interact. Using data on proximity to abortion centers and local religiosity,
-              I show how these access frictions operate in the context of parental consent requirements. Where travel costs are high, parental
-              involvement is effectively required even in the absence of formal consent laws, limiting the impact of the reform. When parental
-              consent does bind, local norms shape the margin of adjustment: in more traditional municipalities, the reform primarily affects
-              abortion decisions conditional on pregnancy.
-            </div>
+          <div class="actions">
+            <a class="btn-draft"
+               href="https://drive.google.com/file/d/16U7jeRbe8awXqVNm2JhZW5iuixU6WX5U/view?usp=sharing"
+               target="_blank" rel="noopener">Draft</a>
+            <button class="toggle" type="button" aria-expanded="false">Abstract +</button>
           </div>
 
+          <div class="abstract">
+            This paper examines how parental consent requirements and access frictions jointly shape teenage reproductive decisions.
+            Exploiting the Spanish 2015 reform that mandated parental consent for 16–17-year-olds, together with Spanish administrative
+            microdata on all registered abortions and births, I find that the reform led to declines in both abortions and pregnancies among
+            affected teenagers. Consistent with a two-stage decision framework, most of the reduction in abortions operates through a decrease
+            in pregnancies, indicating behavioral responses before pregnancy. A simple model of teenage abortion decisions is used to interpret
+            these findings and to clarify how legal and access barriers interact. Using data on proximity to abortion centers and local religiosity,
+            I show how these access frictions operate in the context of parental consent requirements. Where travel costs are high, parental
+            involvement is effectively required even in the absence of formal consent laws, limiting the impact of the reform. When parental
+            consent does bind, local norms shape the margin of adjustment: in more traditional municipalities, the reform primarily affects
+            abortion decisions conditional on pregnancy.
+          </div>
         </div>
       </div>
     </section>
 
     <!-- TEACHING -->
-    <section class="panel" id="teaching">
-      <div class="panel-grid">
-        <div class="panel-left">
-          <h2 class="panel-title">Teaching</h2>
-        </div>
+    <section class="section" id="teaching">
+      <h2 class="section-title">Teaching</h2>
 
-        <div class="panel-right">
-          <div class="item">
-            <div class="item-title">Labor Economics</div>
-            <div class="muted">
-              Graduate course · 2025 · TA to <a href="https://tomzohar.com/">Tom Zohar</a>
-            </div>
-          </div>
+      <div>
+        <div class="item">
+          <div class="course">Labor Economics</div>
+          <div class="meta">Graduate course · 2025, 2026 · TA to <a href="https://tomzohar.com/" target="_blank" rel="noopener">Tom Zohar</a></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="panel" id="contact">
-      <div class="panel-grid">
-        <div class="panel-left">
-          <h2 class="panel-title">Contact</h2>
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+
+      <div class="rows rows-tight" style="margin-top:0">
+        <div class="row">
+          <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+          <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
         </div>
-
-        <div class="panel-right">
-          <div class="rows">
-            <div class="row">
-              <img class="ico" src="uploads/email.svg" alt="" aria-hidden="true" />
-              <a href="mailto:elena.sanjuan@cemfi.edu.es">elena.sanjuan@cemfi.edu.es</a>
-            </div>
-
-            <div class="row">
-              <img class="ico" src="uploads/location.svg" alt="" aria-hidden="true" />
-              <span class="muted">Calle Casado del Alisal, 5, Madrid, 28014</span>
-            </div>
-          </div>
+        <div class="row">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span class="muted">CEMFI · Calle Casado del Alisal, 5, 28014 Madrid</span>
         </div>
       </div>
     </section>
@@ -186,15 +175,15 @@
       });
     });
 
-
+    // Abstract show / hide
     document.querySelectorAll(".toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".item");
-        item.classList.toggle("open");
-        btn.textContent = item.classList.contains("open") ? "Abstract [−]" : "Abstract [+]";
-        });
+        const open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Abstract −" : "Abstract +";
       });
-
+    });
   </script>
 
 </body>
